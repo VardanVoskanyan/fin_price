@@ -48,7 +48,7 @@ def kou_integrand(
     Args:
         s: Time s.
         T: Time T.
-        k2: Jump intensity.
+        k2: Jump decay rate.
         p: Jump probability.
         alpha_plus: Positive jump rate.
         alpha_minus: Negative jump rate.
@@ -222,7 +222,7 @@ def simulate_tenor_diffusions(
     Returns:
         Two 2D arrays of shape (num_paths, len(tenor_dates) - 1):
             - ZV: Diffusion term in volatility swap dynamics from Cont&Kokholm equation (3.1)
-                  ZV_i = integral_0^T_i exp(k1*(T_i-s)) dZ_s
+                  ZV_i = integral_0^T_i exp(-k1*(T_i-s)) dZ_s
             - dZ: Increments of the diffusion controlling the index prices,
                   each column representing Z(T_i) - Z(T_{i-1})
     """
